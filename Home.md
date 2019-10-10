@@ -30,7 +30,8 @@ Most useful thing in it is a property editor for filename properties that shows 
 * QuickTime Simple Player, an application written by me (George Birbilis) to demonstrate the conversions at work. The latest version has some additions aimed at better support for MPEG files.
 
 ### C2PasFilter code filter tool 
-Nov 2001
+Nov 2001 - now at https://zoomicon.github.io/tranXform/
+
 A utility I developed to speed up code conversion. It can work on multiple lines, e.g. the 'funcs' button can run through and convert many proc declarations from the QT headers; similarly for the the 'vars' button, which converts syntax like:
 
 `int x;`
