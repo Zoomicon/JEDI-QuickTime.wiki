@@ -13,7 +13,8 @@ QuickTime® is a huge multimedia API that originated on the Apple Macintosh.
 The idea is to make a foundation that will build a market for QT controls for Delphi. QT is a multimedia API that can cover lots of areas of multimedia. Of course, as part of the foundation the team will provide several controls for free (e.g. the QTFileDialog control with image/movie previewing, etc.)
 JEDI's MPL license covers the case of companies marketing their own shareware components for Quicktime based on our free headers, ported Apple sample code, utils etc. foundation. This would also make a critical mass of people contributing free stuff for the QuickTime-Delphi project (like an exchange project - they get something for free, they feel obliged to contribute something too).
 
-## Downloads (https://github.com/Zoomicon/JEDI-QuickTime/releases)
+## Downloads
+Releases: https://github.com/Zoomicon/JEDI-QuickTime/releases
 
 ### The qtmlClient.DLL library
 A separate download because of its size. Please also take note of the FAQ items I have added regarding this DLL.
