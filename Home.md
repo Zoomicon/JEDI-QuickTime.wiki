@@ -199,9 +199,9 @@ So when I register the event handler, I always do for example something like:
 The function MouseOverHotSpotDispatcher should do something like: 
 
 `
-function MouseOverHotSpotDispatcher(qtvr:QTVRInstance;hotSpotID:Uint32;
-                                    flags:UInt32;refCon:SInt32):OSErr; cdecl;
-begin
- (refcon as TQTVRControl).onMouseOver(qtvr,hotspotID,flags);
-end;
+> function MouseOverHotSpotDispatcher(qtvr:QTVRInstance;hotSpotID:Uint32;
+>                                     flags:UInt32;refCon:SInt32):OSErr; cdecl;
+> begin
+>  (refcon as TQTVRControl).onMouseOver(qtvr,hotspotID,flags);
+> end;
 `
