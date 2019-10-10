@@ -23,7 +23,7 @@ A separate download because of its size. Please also take note of the FAQ items 
 Contains all you need. Includes 
 * Work-in-Progress - several completed translations that are READY FOR TESTING
 * Additions to qt_QuicktimeVR.pas, now supporting "view state calls". I have now almost finished the "QuickTime VR" support.
-* The QuickTime Utilities package contains some needed utility units for compiling the simple player application. Much of the Apple sample code is, or will be, ported into this package
+* The QuickTime Utilities package contains some needed utility units for compiling the simple player application. Much of the Apple sample code[Apple sample code](https://developer.apple.com/library/archive/navigation/index.html#section=Technologies&topic=QuickTime)Apple sample code is, or will be, ported into this package
 * QuickTime Components package containing the freeware components the QT JEDI team is designing/implementing. The .pas files are still the same, but "Delphi4" and "Delphi5" folders with binaries are now provided instead of the older "bin" (DCUs) and "Delphi5" (D5 package) folders.
 Most useful thing in it is a property editor for filename properties that shows a QT file dialog with preview (for images/videos/qtvr/etc.). Also has a QTFileDialog component but is yet unfinished... 
 * QuickTime Simple Player, an application written by me (George Birbilis) to demonstrate the conversions at work. The latest version has some additions aimed at better support for MPEG files.
@@ -37,8 +37,8 @@ A utility I developed to speed up code conversion. It can work on multiple lines
 
   to
 
-`x:int;`
-`y:double;`
+`> x:int;`
+`> y:double;`
 
 c2pasFilter
 These c2pasFilter sources are not clever code, although the string-parsing routines in ac_strings.pas are quite useful. Some snippets would be of use in the development of an automatic QT headers translator.
@@ -61,32 +61,32 @@ At the QT samples site of Apple and in their docs there's plenty of code about t
 
 The following code is from my TQTControl/TQTVRControl code (those are commercial components, can buy from my QT4Delphi site if you want them):
 
-`procedure TQTControl.setFilename;`
-`var fs:FSSpec;`
-    `movieResFile:short;`
-`begin`
-  `fFileName:=value;`
-  `if (not qtInited) then exit; //window handle not inited yet... will try to `
-                               `//load from the filename property later`
-  `CloseMovie; //dispose any previous movie&controller (can't reuse a controller, `
-              `//cause we may have now loaded some `
-              `//other movie type that needs other controller, say QTVR)`
-  `if (value='') then exit; //just do a CloseMovie if the new filename=''`
-  `try`
-    `SetGWorld(CGrafPtr(GetNativeWindowPort(handle)),nil); //!!!`
-    `FSMakeFSSpec(0,0,@value,@fs);`
-    `if (OpenMovieFile(@fs,@movieResFile,fsRdPerm)<>noErr) then `
-      `exit; //raise Exception.Create('Couldn''t open file '+value);`
-    `NewMovieFromFile(@theMovie,movieResFile,nil,nil,newMovieActive,nil);`
-    `CloseMovieFile(movieResFile);`
+> `procedure TQTControl.setFilename;`
+> `var fs:FSSpec;`
+>     `movieResFile:short;`
+> `begin`
+>   `fFileName:=value;`
+>   `if (not qtInited) then exit; //window handle not inited yet... will try to `
+>                                `//load from the filename property later`
+>   `CloseMovie; //dispose any previous movie&controller (can't reuse a controller, `
+>               `//cause we may have now loaded some `
+>               `//other movie type that needs other controller, say QTVR)`
+>   `if (value='') then exit; //just do a CloseMovie if the new filename=''`
+>   `try`
+>     `SetGWorld(CGrafPtr(GetNativeWindowPort(handle)),nil); //!!!`
+>     `FSMakeFSSpec(0,0,@value,@fs);`
+>     `if (OpenMovieFile(@fs,@movieResFile,fsRdPerm)<>noErr) then `
+>       `exit; //raise Exception.Create('Couldn''t open file '+value);`
+>     `NewMovieFromFile(@theMovie,movieResFile,nil,nil,newMovieActive,nil);`
+>     `CloseMovieFile(movieResFile);`
 
-    `setTheMovie(theMovie); //?can we use a local myMovie var `
-                           `//and then do on a property theMovie:=myMovie ??? `
-                           `//(or does QT keep those movie var pointers)`
-  `except`
-    `{Handle it}`
-  `end;`
-`end;`
+>     `setTheMovie(theMovie); //?can we use a local myMovie var `
+>                            `//and then do on a property theMovie:=myMovie ??? `
+>                            `//(or does QT keep those movie var pointers)`
+>   `except`
+>     `{Handle it}`
+>   `end;`
+> `end;`
 
 ### Delphi is missing qd3d.dll. Quicktime is installed. What is the qd3d.dll? 
 
