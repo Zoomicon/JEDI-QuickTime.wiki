@@ -200,7 +200,7 @@ The function MouseOverHotSpotDispatcher should do something like:
 
 `
 function MouseOverHotSpotDispatcher(qtvr:QTVRInstance;hotSpotID:Uint32;
-                                    `flags:UInt32;refCon:SInt32):OSErr; cdecl;
+                                    flags:UInt32;refCon:SInt32):OSErr; cdecl;
 begin
  (refcon as TQTVRControl).onMouseOver(qtvr,hotspotID,flags);
 end;
