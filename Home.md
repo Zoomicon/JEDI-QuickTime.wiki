@@ -62,30 +62,53 @@ At the QT samples site of Apple and in their docs there's plenty of code about t
 The following code is from my TQTControl/TQTVRControl code (those are commercial components, can buy from my QT4Delphi site if you want them):
 
 > `procedure TQTControl.setFilename;`
+
 > `var fs:FSSpec;`
+
 >     `movieResFile:short;`
+
 > `begin`
+
 >   `fFileName:=value;`
+
 >   `if (not qtInited) then exit; //window handle not inited yet... will try to `
+
 >                                `//load from the filename property later`
+
 >   `CloseMovie; //dispose any previous movie&controller (can't reuse a controller, `
+
 >               `//cause we may have now loaded some `
+
 >               `//other movie type that needs other controller, say QTVR)`
+
 >   `if (value='') then exit; //just do a CloseMovie if the new filename=''`
+
 >   `try`
+
 >     `SetGWorld(CGrafPtr(GetNativeWindowPort(handle)),nil); //!!!`
+
 >     `FSMakeFSSpec(0,0,@value,@fs);`
+
 >     `if (OpenMovieFile(@fs,@movieResFile,fsRdPerm)<>noErr) then `
+
 >       `exit; //raise Exception.Create('Couldn''t open file '+value);`
+
 >     `NewMovieFromFile(@theMovie,movieResFile,nil,nil,newMovieActive,nil);`
+
 >     `CloseMovieFile(movieResFile);`
 
 >     `setTheMovie(theMovie); //?can we use a local myMovie var `
+
 >                            `//and then do on a property theMovie:=myMovie ??? `
+
 >                            `//(or does QT keep those movie var pointers)`
+
 >   `except`
+
 >     `{Handle it}`
+
 >   `end;`
+
 > `end;`
 
 ### Delphi is missing qd3d.dll. Quicktime is installed. What is the qd3d.dll? 
@@ -121,16 +144,27 @@ This isn't possible (see previous FAQ). To do that I'd have to find each C++ nam
 
 ### I`m trying to work with QTVRSetMouseOverHotSpotProc. My example: 
 `    ==cut==`
+
 `function TForm1.MyMouseOverHotSpotProc(qtvr:QTVRInstance; hotSpotID:UInt32 ; `
+
                                        `flags:UInt32 ; refCon:SInt32 ):OSErr;`
+
 `begin`
+
   `MyMouseOverHotSpotProc:=noErr;`
+
 `end;`
+
    `==cut==`
+
 `procedure TForm1.OpenMovie;`
+
     `==cut==`
+
     `QTVRSetMouseOverHotSpotProc(myInstance,MyMouseOverHotSpotProc, 0, 0);`
+
     `==cut==`
+
 
 and I see error message - "Incompatible types: Calling conventions differ". 
 
@@ -138,17 +172,25 @@ See the definition of the MouseOverHotSpotProc routine, it isn't a method pointe
 
 Also see the end of that function pointer type definition, if it has a "cdecl", you need to also use "cdecl" for your function (see "calling conventions" in the Delphi help).
 e.g. 
+
 `function MyMouseOverHotSpotProc(qtvr:QTVRInstance;hotSpotID:Uint32;`
+
                                 `flags:UInt32;refCon:SInt32):OSErr; cdecl;`
+
 `begin`
+
 `//...`
+
 `end;`
 
 If I do remember well, in my TQTVRControl (a commercial one, see the QT4Delphi website), I've made a unit that acts as a dispatcher for events: there's only one function for the event handler and it checks the "refCon" parameter to get the pointer of the object and cast it to TQTVRControl and call its appropriate OnXXX event handler method, if there's one set (if the respective OnXXX property is not nil).
 
 So when I register the event handler, I always do for example something like: 
+
 `QTVRSetMouseOverHotSpotProc(MyQTVRControl.movie, `
+
                             `Dispatcher.MouseOverHotSpotDispatcher, `
+
                             `0, MyQTVRControl);`
 
 
@@ -157,7 +199,11 @@ So when I register the event handler, I always do for example something like:
 The function MouseOverHotSpotDispatcher should do something like: 
 
 `function MouseOverHotSpotDispatcher(qtvr:QTVRInstance;hotSpotID:Uint32;`
+
                                     `flags:UInt32;refCon:SInt32):OSErr; cdecl;`
+
 `begin`
+
  `(refcon as TQTVRControl).onMouseOver(qtvr,hotspotID,flags);`
+
 `end;`
